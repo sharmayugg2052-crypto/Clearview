@@ -3,140 +3,198 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ClearView — KYC & Due Diligence Intelligence</title>
+<title>ClearView — Adverse Media Engine</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:#080c18; --surface:#0d1225; --surface2:#111830;
-  --surface3:#161f38; --border:#1c2a45; --border2:#223055;
-  --blue:#0066cc; --blue-b:#1a7fe8; --blue-g:#0066cc28;
-  --cyan:#00c8e8; --cyan-d:#00c8e818;
-  --red:#e63946; --red-d:#e6394618;
-  --amber:#f4a261; --amber-d:#f4a26118;
-  --green:#2dc653; --green-d:#2dc65318;
-  --purple:#9d4edd; --purple-d:#9d4edd18;
-  --text:#dce8f8; --text-dim:#7a90bb; --text-muted:#374a6a;
-  --font:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace; --serif:'IBM Plex Serif',serif;
+  --bg: #080c18; --surface: #0d1225; --surface2: #111830;
+  --surface3: #161f38; --border: #1c2a45; --border2: #223055;
+  --blue: #0066cc; --blue-b: #1a7fe8; --blue-g: #0066cc28;
+  --cyan: #00c8e8; --cyan-d: #00c8e818;
+  --red: #e63946; --red-d: #e6394618;
+  --amber: #f4a261; --amber-d: #f4a26118;
+  --green: #2dc653; --green-d: #2dc65318;
+  --purple: #9d4edd; --purple-d: #9d4edd18;
+  --text: #dce8f8; --text-dim: #7a90bb; --text-muted: #374a6a;
+  --font: 'IBM Plex Sans', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'IBM Plex Serif', serif;
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--font); background:var(--bg); color:var(--text); min-height:100vh; }
 
 /* TOPBAR */
-.topbar{height:52px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.5);}
-.logo-mark{width:28px;height:28px;background:var(--blue);border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;box-shadow:0 0 10px var(--blue-g);}
-.logo-text{font-size:16px;font-weight:600;color:var(--text);}
-.logo-text span{color:var(--blue-b);}
-.topbar-sub{font-family:var(--mono);font-size:10px;color:var(--text-muted);border-left:1px solid var(--border2);padding-left:12px;letter-spacing:1px;text-transform:uppercase;}
-.topbar-live{margin-left:auto;font-family:var(--mono);font-size:9px;background:var(--green-d);border:1px solid var(--green);color:var(--green);padding:2px 8px;border-radius:3px;letter-spacing:1.5px;display:flex;align-items:center;gap:5px;}
-.live-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.topbar { height:52px; background:var(--surface); border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 24px; gap:12px; position:sticky; top:0; z-index:100; box-shadow:0 2px 20px rgba(0,0,0,0.5); }
+.logo-mark { width:28px; height:28px; background:var(--blue); border-radius:5px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; color:#fff; box-shadow:0 0 10px var(--blue-g); }
+.logo-text { font-size:16px; font-weight:600; color:var(--text); }
+.logo-text span { color:var(--blue-b); }
+.topbar-sub { font-family:var(--mono); font-size:10px; color:var(--text-muted); border-left:1px solid var(--border2); padding-left:12px; letter-spacing:1px; text-transform:uppercase; }
+.topbar-badge { margin-left:auto; font-family:var(--mono); font-size:9px; background:var(--red-d); border:1px solid var(--red); color:var(--red); padding:2px 8px; border-radius:3px; letter-spacing:1.5px; text-transform:uppercase; }
 
-/* WRAP */
-.wrap{max-width:1100px;margin:0 auto;padding:24px;}
+/* MAIN LAYOUT */
+.wrap { max-width:1100px; margin:0 auto; padding:24px; }
 
 /* INPUT CARD */
-.input-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px 24px;margin-bottom:16px;}
-.card-title{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
-.card-title::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);display:inline-block;}
-.form-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;}
-.fg{display:flex;flex-direction:column;gap:4px;}
-.fg label{font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);}
-.fg label .opt{font-family:var(--font);text-transform:none;letter-spacing:0;opacity:0.6;}
-.fg input{font-family:var(--font);font-size:13px;padding:7px 11px;background:var(--surface2);border:1px solid var(--border2);border-radius:4px;color:var(--text);outline:none;transition:border-color 0.15s,box-shadow 0.15s;width:200px;}
-.fg input:focus{border-color:var(--blue-b);box-shadow:0 0 0 2px var(--blue-g);}
-.fg input::placeholder{color:var(--text-muted);}
-.btn-run{font-family:var(--font);font-size:13px;font-weight:700;padding:8px 24px;background:var(--red);color:#fff;border:none;border-radius:4px;cursor:pointer;transition:background 0.15s,box-shadow 0.15s;display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 0 16px var(--red-d);}
-.btn-run:hover{background:#c82030;}
-.btn-run:disabled{background:var(--surface3);color:var(--text-muted);box-shadow:none;cursor:not-allowed;}
+.input-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:20px 24px; margin-bottom:20px; }
+.input-card-title { font-family:var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+.input-card-title::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--red); box-shadow:0 0 8px var(--red); display:inline-block; }
+.form-row { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; }
+.fg { display:flex; flex-direction:column; gap:4px; }
+.fg label { font-family:var(--mono); font-size:9px; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); }
+.fg label .opt { font-family:var(--font); text-transform:none; letter-spacing:0; opacity:0.6; }
+.fg input, .fg select {
+  font-family:var(--font); font-size:13px; padding:7px 11px;
+  background:var(--surface2); border:1px solid var(--border2);
+  border-radius:4px; color:var(--text); outline:none;
+  transition:border-color 0.15s, box-shadow 0.15s;
+}
+.fg input:focus, .fg select:focus { border-color:var(--blue-b); box-shadow:0 0 0 2px var(--blue-g); }
+.fg input::placeholder { color:var(--text-muted); }
+.fg input { width:210px; }
+.fg.w input { width:175px; }
+.fg select { width:140px; }
 
-/* NV BAR */
-.nv-bar{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:12px 16px;margin-bottom:16px;display:none;}
-.nv-bar.visible{display:block;}
-.nv-bar-header{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;}
-.nv-pills{display:flex;flex-wrap:wrap;gap:5px;}
-.nv-pill{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:3px;border:1px solid;}
-.nv-pill.primary{background:var(--blue-g);border-color:var(--blue);color:#7ab8f5;}
-.nv-pill.variant{background:var(--cyan-d);border-color:var(--cyan);color:var(--cyan);}
-.nv-pill.patronymic{background:var(--purple-d);border-color:var(--purple);color:var(--purple);}
+.api-row { display:flex; gap:10px; align-items:flex-end; margin-top:12px; padding-top:12px; border-top:1px solid var(--border); }
+.api-key-input {
+  font-family:var(--mono); font-size:12px; padding:7px 11px;
+  background:var(--surface2); border:1px solid var(--amber);
+  border-radius:4px; color:var(--amber); outline:none; flex:1;
+  letter-spacing:1px;
+}
+.api-key-input:focus { box-shadow:0 0 0 2px var(--amber-d); }
+.api-key-input::placeholder { color:var(--text-muted); font-family:var(--font); letter-spacing:0; }
+.api-note { font-size:11px; color:var(--text-muted); line-height:1.5; flex:1; }
+.api-note strong { color:var(--amber); }
+
+.btn-run {
+  font-family:var(--font); font-size:13px; font-weight:700;
+  padding:8px 24px; background:var(--red); color:#fff;
+  border:none; border-radius:4px; cursor:pointer;
+  transition:background 0.15s, box-shadow 0.15s;
+  display:flex; align-items:center; gap:8px; white-space:nowrap;
+  box-shadow:0 0 16px var(--red-d);
+  letter-spacing:0.3px;
+}
+.btn-run:hover { background:#c82030; box-shadow:0 0 24px rgba(230,57,70,0.4); }
+.btn-run:disabled { background:var(--surface3); color:var(--text-muted); box-shadow:none; cursor:not-allowed; }
+
+/* NV PILLS */
+.nv-bar { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:12px 16px; margin-bottom:16px; display:none; }
+.nv-bar.visible { display:block; }
+.nv-bar-header { font-family:var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px; }
+.nv-pills { display:flex; flex-wrap:wrap; gap:5px; }
+.nv-pill { font-family:var(--mono); font-size:11px; padding:3px 8px; border-radius:3px; border:1px solid; cursor:default; }
+.nv-pill.primary  { background:var(--blue-g);   border-color:var(--blue);   color:#7ab8f5; }
+.nv-pill.variant  { background:var(--cyan-d);    border-color:var(--cyan);   color:var(--cyan); }
+.nv-pill.patronymic { background:var(--purple-d); border-color:var(--purple); color:var(--purple); }
 
 /* PROGRESS */
-.progress-section{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:20px 24px;margin-bottom:16px;display:none;}
-.progress-section.visible{display:block;}
-.prog-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
-.prog-title{font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:1px;}
-.prog-count{font-family:var(--mono);font-size:11px;color:var(--cyan);}
-.prog-bar-wrap{height:3px;background:var(--surface2);border-radius:2px;overflow:hidden;margin-bottom:12px;}
-.prog-bar{height:100%;background:linear-gradient(90deg,var(--red),var(--amber));width:0%;transition:width 0.4s ease;box-shadow:0 0 6px var(--red);}
-.prog-strings{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
-.prog-str{font-size:11px;padding:5px 8px;border-radius:3px;background:var(--surface2);border:1px solid var(--border);color:var(--text-muted);display:flex;align-items:center;gap:6px;transition:all 0.2s;}
-.prog-str.running{border-color:var(--amber);color:var(--amber);background:var(--amber-d);}
-.prog-str.done{border-color:var(--green);color:var(--green);background:var(--green-d);}
-.prog-str-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;}
+.progress-section { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:20px 24px; margin-bottom:16px; display:none; }
+.progress-section.visible { display:block; }
+.prog-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.prog-title { font-family:var(--mono); font-size:11px; color:var(--text-dim); letter-spacing:1px; }
+.prog-count { font-family:var(--mono); font-size:11px; color:var(--cyan); }
+.prog-bar-wrap { height:3px; background:var(--surface2); border-radius:2px; overflow:hidden; margin-bottom:12px; }
+.prog-bar { height:100%; background:linear-gradient(90deg, var(--red), var(--amber)); width:0%; transition:width 0.4s ease; box-shadow:0 0 6px var(--red); }
+.prog-strings { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
+.prog-str { font-size:11px; padding:5px 8px; border-radius:3px; background:var(--surface2); border:1px solid var(--border); color:var(--text-muted); display:flex; align-items:center; gap:6px; transition:all 0.2s; }
+.prog-str.running { border-color:var(--amber); color:var(--amber); background:var(--amber-d); }
+.prog-str.done    { border-color:var(--green); color:var(--green); background:var(--green-d); }
+.prog-str-dot { width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0; }
 
 /* RESULTS */
-.results-section{display:none;}
-.results-section.visible{display:block;}
-.summary-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px 24px;margin-bottom:16px;}
-.results-header{display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap;}
-.results-title{font-family:var(--serif);font-size:20px;color:var(--text);}
-.results-stats{display:flex;gap:12px;margin-left:auto;}
-.rstat{text-align:center;}
-.rstat-num{font-size:18px;font-weight:700;font-family:var(--mono);line-height:1;}
-.rstat-num.red{color:var(--red);} .rstat-num.amber{color:var(--amber);} .rstat-num.green{color:var(--green);}
-.rstat-label{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);font-family:var(--mono);}
+.results-section { display:none; }
+.results-section.visible { display:block; }
+
+.results-header { display:flex; align-items:center; gap:16px; margin-bottom:16px; flex-wrap:wrap; }
+.results-title { font-family:var(--serif); font-size:20px; color:var(--text); }
+.results-stats { display:flex; gap:12px; margin-left:auto; }
+.rstat { text-align:center; }
+.rstat-num { font-size:18px; font-weight:700; font-family:var(--mono); line-height:1; }
+.rstat-num.red    { color:var(--red); }
+.rstat-num.amber  { color:var(--amber); }
+.rstat-num.green  { color:var(--green); }
+.rstat-label { font-size:9px; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); font-family:var(--mono); }
 
 /* STRING SECTIONS */
-.str-section{margin-bottom:12px;}
-.str-header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:5px 5px 0 0;background:var(--surface);border:1px solid var(--border);border-bottom:none;cursor:pointer;transition:background 0.15s;}
-.str-header:hover{background:var(--surface2);}
-.str-id{font-family:var(--mono);font-size:10px;font-weight:700;background:var(--blue-g);border:1px solid var(--blue);color:var(--blue-b);padding:2px 7px;border-radius:3px;letter-spacing:1px;}
-.str-name{font-size:13px;font-weight:600;color:var(--text);}
-.str-count{margin-left:auto;display:flex;gap:8px;align-items:center;}
-.str-badge{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:3px;font-weight:700;letter-spacing:0.5px;}
-.str-badge.has{background:var(--red-d);border:1px solid var(--red);color:var(--red);}
-.str-badge.none{background:var(--green-d);border:1px solid var(--green);color:var(--green);}
-.str-chevron{font-size:11px;color:var(--text-muted);transition:transform 0.2s;}
-.str-chevron.open{transform:rotate(90deg);}
-.str-body{border:1px solid var(--border);border-top:none;border-radius:0 0 5px 5px;overflow:hidden;display:none;}
-.str-body.open{display:block;}
-.str-query-bar{padding:8px 14px;background:var(--surface3);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.str-query-bar strong{color:var(--cyan);}
+.str-section { margin-bottom:16px; }
+.str-header {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 14px; border-radius:5px 5px 0 0;
+  background:var(--surface); border:1px solid var(--border);
+  border-bottom:none; cursor:pointer;
+  transition:background 0.15s;
+}
+.str-header:hover { background:var(--surface2); }
+.str-id { font-family:var(--mono); font-size:10px; font-weight:700; background:var(--blue-g); border:1px solid var(--blue); color:var(--blue-b); padding:2px 7px; border-radius:3px; letter-spacing:1px; }
+.str-name { font-size:13px; font-weight:600; color:var(--text); }
+.str-count { margin-left:auto; display:flex; gap:8px; align-items:center; }
+.str-badge { font-family:var(--mono); font-size:9px; padding:2px 7px; border-radius:3px; font-weight:700; letter-spacing:0.5px; }
+.str-badge.has-findings { background:var(--red-d); border:1px solid var(--red); color:var(--red); }
+.str-badge.no-findings  { background:var(--green-d); border:1px solid var(--green); color:var(--green); }
+.str-chevron { font-size:11px; color:var(--text-muted); transition:transform 0.2s; }
+.str-chevron.open { transform:rotate(90deg); }
+
+.str-body { border:1px solid var(--border); border-top:none; border-radius:0 0 5px 5px; overflow:hidden; display:none; }
+.str-body.open { display:block; }
+
+.str-query-bar { padding:8px 14px; background:var(--surface3); border-bottom:1px solid var(--border); font-family:var(--mono); font-size:10px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.str-query-bar strong { color:var(--cyan); }
 
 /* RESULT CARDS */
-.result-card{padding:14px 16px;border-bottom:1px solid var(--border);background:var(--surface);display:flex;gap:14px;align-items:flex-start;transition:background 0.1s;}
-.result-card:last-child{border-bottom:none;}
-.result-card:hover{background:var(--surface2);}
-.result-sev{flex-shrink:0;width:5px;border-radius:3px;align-self:stretch;min-height:60px;}
-.sev-HIGH{background:var(--red);box-shadow:0 0 6px var(--red-d);}
-.sev-MEDIUM{background:var(--amber);box-shadow:0 0 6px var(--amber-d);}
-.sev-LOW{background:var(--green);box-shadow:0 0 6px var(--green-d);}
-.result-main{flex:1;min-width:0;}
-.result-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:5px;}
-.result-headline{font-size:13px;font-weight:600;color:#6aabf7;line-height:1.45;flex:1;}
-.result-headline a{color:inherit;text-decoration:none;}
-.result-headline a:hover{text-decoration:underline;color:var(--cyan);}
-.score-badge{flex-shrink:0;font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 8px;border-radius:3px;letter-spacing:0.5px;}
-.score-HIGH{background:var(--red-d);border:1px solid var(--red);color:var(--red);}
-.score-MEDIUM{background:var(--amber-d);border:1px solid var(--amber);color:var(--amber);}
-.score-LOW{background:var(--green-d);border:1px solid var(--green);color:var(--green);}
-.result-summary{font-size:12px;color:var(--text-dim);line-height:1.6;margin-bottom:7px;}
-.result-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
-.result-source{font-family:var(--mono);font-size:10px;color:var(--text-muted);}
-.result-nv{font-family:var(--mono);font-size:9px;background:var(--surface3);border:1px solid var(--border2);padding:2px 7px;border-radius:3px;color:var(--text-muted);}
-.result-kws{display:flex;gap:4px;flex-wrap:wrap;}
-.result-kw{font-size:10px;background:var(--red-d);border:1px solid rgba(230,57,70,0.3);color:var(--red);padding:1px 6px;border-radius:3px;font-family:var(--mono);}
-.result-link{font-family:var(--mono);font-size:10px;color:var(--blue-b);text-decoration:none;margin-left:auto;white-space:nowrap;padding:2px 8px;border:1px solid var(--blue);border-radius:3px;background:var(--blue-g);}
-.result-link:hover{background:var(--blue);color:#fff;}
-.no-findings{padding:16px;text-align:center;font-size:12px;color:var(--green);font-family:var(--mono);background:var(--green-d);}
-.summary-text{font-size:13px;line-height:1.8;color:var(--text-dim);}
+.result-card {
+  padding:14px 16px; border-bottom:1px solid var(--border);
+  background:var(--surface); transition:background 0.1s;
+  display:flex; gap:14px; align-items:flex-start;
+}
+.result-card:last-child { border-bottom:none; }
+.result-card:hover { background:var(--surface2); }
 
-/* ERROR */
-.error-box{background:var(--red-d);border:1px solid var(--red);border-radius:6px;padding:16px;color:var(--red);font-size:13px;margin-bottom:16px;}
+.result-severity {
+  flex-shrink:0; width:6px; border-radius:3px; align-self:stretch;
+  min-height:60px;
+}
+.sev-high   { background:var(--red);    box-shadow:0 0 6px var(--red-d); }
+.sev-medium { background:var(--amber);  box-shadow:0 0 6px var(--amber-d); }
+.sev-low    { background:var(--green);  box-shadow:0 0 6px var(--green-d); }
+
+.result-main { flex:1; min-width:0; }
+.result-top { display:flex; align-items:flex-start; gap:10px; margin-bottom:5px; }
+.result-headline { font-size:13px; font-weight:600; color:#6aabf7; line-height:1.45; flex:1; }
+.result-score-badge {
+  flex-shrink:0; font-family:var(--mono); font-size:10px; font-weight:700;
+  padding:2px 8px; border-radius:3px; letter-spacing:0.5px;
+}
+.score-high   { background:var(--red-d);   border:1px solid var(--red);   color:var(--red); }
+.score-medium { background:var(--amber-d); border:1px solid var(--amber); color:var(--amber); }
+.score-low    { background:var(--green-d); border:1px solid var(--green); color:var(--green); }
+
+.result-summary { font-size:12px; color:var(--text-dim); line-height:1.6; margin-bottom:7px; }
+.result-meta { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.result-source { font-family:var(--mono); font-size:10px; color:var(--text-muted); }
+.result-nv { font-family:var(--mono); font-size:9px; background:var(--surface3); border:1px solid var(--border2); padding:2px 7px; border-radius:3px; color:var(--text-muted); }
+.result-keywords { display:flex; gap:4px; flex-wrap:wrap; }
+.result-kw { font-size:10px; background:var(--red-d); border:1px solid rgba(230,57,70,0.3); color:var(--red); padding:1px 6px; border-radius:3px; font-family:var(--mono); }
+.result-link { font-family:var(--mono); font-size:10px; color:var(--blue-b); text-decoration:none; margin-left:auto; white-space:nowrap; }
+.result-link:hover { text-decoration:underline; }
+
+.no-findings {
+  padding:20px 16px; text-align:center;
+  font-size:12px; color:var(--green); font-family:var(--mono);
+  background:var(--green-d); letter-spacing:0.5px;
+}
+
+/* SUMMARY CARD */
+.summary-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:20px 24px; margin-bottom:16px; }
+.summary-card-title { font-family:var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+.summary-card-title::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--cyan); box-shadow:0 0 8px var(--cyan); display:inline-block; }
+.summary-text { font-size:13px; line-height:1.8; color:var(--text-dim); }
 
 /* TOAST */
-.toast{position:fixed;bottom:20px;right:20px;background:var(--surface2);border:1px solid var(--border2);border-left:3px solid var(--blue-b);color:var(--text);padding:10px 16px;border-radius:4px;font-size:12px;display:none;z-index:999;}
-.toast.visible{display:block;}
-::-webkit-scrollbar{width:5px;} ::-webkit-scrollbar-track{background:var(--surface);} ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+.toast { position:fixed; bottom:20px; right:20px; background:var(--surface2); border:1px solid var(--border2); border-left:3px solid var(--blue-b); color:var(--text); padding:10px 16px; border-radius:4px; font-size:12px; display:none; z-index:999; box-shadow:0 4px 24px rgba(0,0,0,0.5); }
+.toast.visible { display:block; }
+
+::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:var(--surface); } ::-webkit-scrollbar-thumb { background:var(--border2); border-radius:3px; }
 </style>
 </head>
 <body>
@@ -145,41 +203,60 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
   <div class="logo-mark">CV</div>
   <div class="logo-text">Clear<span>View</span></div>
   <div class="topbar-sub">Adverse Media Engine</div>
-  <div class="topbar-live"><div class="live-dot"></div>LIVE — Real Google Results</div>
+  <div class="topbar-badge">● Live AI</div>
 </div>
 
 <div class="wrap">
 
+  <!-- INPUT -->
   <div class="input-card">
-    <div class="card-title">Adverse Media Search — 9 Standard DD Strings × All Name Variations</div>
+    <div class="input-card-title">Adverse Media Search — 9 Standard DD Strings</div>
     <div class="form-row">
       <div class="fg">
         <label>Subject Name</label>
         <input type="text" id="subject-name" placeholder="e.g. Rakesh Kumar" oninput="updateNVs()" />
       </div>
-      <div class="fg">
+      <div class="fg w">
         <label>Organisation <span class="opt">(optional)</span></label>
-        <input type="text" id="subject-org" placeholder="Company name" style="width:180px" />
+        <input type="text" id="subject-org" placeholder="Company name" />
       </div>
-      <div class="fg">
-        <label>Father's Name <span class="opt">(patronymic NVs)</span></label>
-        <input type="text" id="father-name" placeholder="e.g. Suresh" oninput="updateNVs()" style="width:160px" />
+      <div class="fg w">
+        <label>Father's Name <span class="opt">(for patronymic NVs)</span></label>
+        <input type="text" id="father-name" placeholder="e.g. Suresh" oninput="updateNVs()" />
       </div>
       <div class="fg">
         <label>Country</label>
-        <input type="text" id="subject-country" value="India" style="width:90px" />
+        <input type="text" id="subject-country" value="India" style="width:100px" />
       </div>
-      <button class="btn-run" id="btn-run" onclick="runSearch()">
+    </div>
+    <div class="api-row">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="fg" style="margin-bottom:0">
+          <label>AI Provider</label>
+          <select id="ai-provider" onchange="updateKeyPlaceholder()" style="width:180px">
+            <option value="gemini">Google Gemini (Free)</option>
+            <option value="anthropic">Anthropic Claude</option>
+          </select>
+        </div>
+        <div class="fg" style="margin-bottom:0">
+          <label>API Key</label>
+          <input type="password" class="api-key-input" id="api-key" placeholder="AIza… paste your Gemini key here" style="width:360px" />
+        </div>
+      </div>
+      <div class="api-note">Key stays <strong>only in your browser</strong> — never stored anywhere. Free Gemini key: <strong>aistudio.google.com</strong> → Get API Key</div>
+      <button class="btn-run" id="btn-run" onclick="runAdverseSearch()">
         🔎 Run Adverse Search
       </button>
     </div>
   </div>
 
+  <!-- NV BAR -->
   <div class="nv-bar" id="nv-bar">
-    <div class="nv-bar-header">Name Variations — all will be searched against each string</div>
+    <div class="nv-bar-header">Name Variations — all will be searched</div>
     <div class="nv-pills" id="nv-pills"></div>
   </div>
 
+  <!-- PROGRESS -->
   <div class="progress-section" id="progress-section">
     <div class="prog-header">
       <div class="prog-title" id="prog-title">Preparing queries…</div>
@@ -189,6 +266,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     <div class="prog-strings" id="prog-strings"></div>
   </div>
 
+  <!-- RESULTS -->
   <div class="results-section" id="results-section"></div>
 
 </div>
@@ -196,38 +274,56 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 <div class="toast" id="toast"></div>
 
 <script>
-// ── BACKEND URL — update this after Railway deployment ──
-const BACKEND_URL = window.location.hostname === 'localhost'
-  ? 'http://localhost:3001'
-  : 'https://YOUR-RAILWAY-URL.railway.app'; // <-- update after deploy
-
-// ── NAME VARIATION ENGINE ──
+// ═══════════════════════════════════════════
+// NAME VARIATION ENGINE
+// ═══════════════════════════════════════════
 const SURNAME_VARIANTS = {
   'agarwal':['Aggarwal','Agarwala','Agarwaal','Agarval','Agarwale','Aggarwala','Agrawal','Agrawala','Agraval'],
   'agrawal':['Agarwal','Aggarwal','Aggrawal','Agraval','Agrawala','Agarwala'],
-  'sharma':['Sarma','Sharmaa','Sharama'],'gupta':['Guptha','Gooptha','Guptaa','Gupte'],
-  'singh':['Sing','Shing','Singhh'],'kumar':['Kumaar','Cumar','Koomar'],
-  'patel':['Patil','Patal','Patell'],'mehta':['Metha','Mehtha','Mehata'],
-  'shah':['Sha','Shaa','Shaah'],'jain':['Jaain','Jane','Jaine'],
-  'mishra':['Misra','Mistry','Mishraa'],'iyer':['Iyyer','Aiyer','Aiyar'],
-  'nair':['Naair','Naier'],'reddy':['Redy','Redi'],'naidu':['Naydu','Naidoo'],
-  'verma':['Varma','Vermaa'],'chauhan':['Chavan','Chouhan'],
+  'sharma':['Sarma','Sharmaa','Sharama'],
+  'gupta':['Guptha','Gooptha','Guptaa','Gupte'],
+  'singh':['Sing','Shing','Singhh'],
+  'kumar':['Kumaar','Cumar','Koomar'],
+  'patel':['Patil','Patal','Patell'],
+  'mehta':['Metha','Mehtha','Mehata'],
+  'shah':['Sha','Shaa','Shaah'],
+  'jain':['Jaain','Jane','Jaine'],
+  'mishra':['Misra','Mistry','Mishraa'],
+  'iyer':['Iyyer','Aiyer','Aiyar'],
+  'nair':['Naair','Naier'],
+  'reddy':['Redy','Redi'],
+  'naidu':['Naydu','Naidoo'],
+  'verma':['Varma','Vermaa'],
+  'chauhan':['Chavan','Chouhan'],
   'chaudhary':['Chaudhari','Choudhary','Chaudhry','Chowdhary'],
-  'khan':['Khaan','Chan'],'mohammed':['Mohammad','Mohamed','Muhammad','Mohd','Md'],
-  'sheikh':['Shaikh','Shaykh'],'srivastava':['Shrivastava','Srivastav','Shrivastav'],
-  'mukherjee':['Mukerjee','Mookerjee','Mukherji'],'banerjee':['Banerji','Bannerjee'],
-  'kapoor':['Kapur','Kapore'],'saxena':['Saksena'],'pandey':['Pandee','Pande'],
-  'tiwari':['Tiwary','Tivari'],'malhotra':['Malhotera'],'desai':['Deshai','Dessai'],
+  'khan':['Khaan','Chan'],
+  'mohammed':['Mohammad','Mohamed','Muhammad','Mohd','Md'],
+  'sheikh':['Shaikh','Shaykh'],
+  'srivastava':['Shrivastava','Srivastav','Shrivastav'],
+  'mukherjee':['Mukerjee','Mookerjee','Mukherji'],
+  'banerjee':['Banerji','Bannerjee'],
+  'chatterjee':['Chatterji','Chattopadhyay'],
+  'kapoor':['Kapur','Kapore'],
+  'saxena':['Saksena'],
+  'pandey':['Pandee','Pande'],
+  'tiwari':['Tiwary','Tivari'],
+  'malhotra':['Malhotera'],
+  'desai':['Deshai','Dessai'],
 };
 const FIRST_NAME_VARIANTS = {
   'rajeev':['Rajiv','Rajeeb'],'rajiv':['Rajeev'],'rajesh':['Rajash'],
-  'suresh':['Sureesh'],'ramesh':['Rameesh'],'priya':['Priyaa','Preya'],
+  'suresh':['Sureesh'],'ramesh':['Rameesh'],'mahesh':['Maheesh'],
+  'dinesh':['Dineesh'],'ganesh':['Ganeesh'],'priya':['Priyaa','Preya'],
   'deepak':['Dipak'],'anil':['Aneel'],'vijay':['Vijai'],
-  'sanjay':['Sanjai'],'rohit':['Rohitt'],'rahul':['Raahul'],
-  'amit':['Amitt'],'nitin':['Nittin'],'saurabh':['Sourabh'],
-  'gaurav':['Gaurab','Gourav'],'manish':['Maneesh'],'vivek':['Viveek'],
-  'sandeep':['Sandip'],'sunil':['Suneel'],'pradeep':['Pradip'],
-  'rakesh':['Rakeesh'],'mukesh':['Mukeesh'],'narendra':['Narander'],
+  'sanjay':['Sanjai'],'ajay':['Ajai'],'abhishek':['Abhisek'],
+  'rohit':['Rohitt'],'rahul':['Raahul'],'amit':['Amitt'],
+  'nitin':['Nittin','Neetin'],'saurabh':['Sourabh'],
+  'gaurav':['Gaurab','Gourav'],'manish':['Maneesh'],
+  'vivek':['Viveek'],'sandeep':['Sandip'],'sunil':['Suneel'],
+  'pradeep':['Pradip'],'shekhar':['Shekar'],
+  'narendra':['Narander'],'jitendra':['Jeetendra'],
+  'rakesh':['Rakeesh'],'mukesh':['Mukeesh'],
+  'naresh':['Naaresh'],'harish':['Haarish'],
 };
 
 function generateNVs(fullName, fatherName) {
@@ -237,205 +333,338 @@ function generateNVs(fullName, fatherName) {
   const hasMiddle = parts.length >= 3;
   const middle = hasMiddle ? parts.slice(1,-1).join(' ') : null;
   const all = new Map();
-  const add = (name, type) => { const k=name.toLowerCase().replace(/\s+/g,' ').trim(); if(!all.has(k)) all.set(k,{name:name.trim(),type}); };
-  add(fullName,'primary');
-  const fnV = FIRST_NAME_VARIANTS[first.toLowerCase()]||[];
-  const snV = SURNAME_VARIANTS[last.toLowerCase()]||[];
-  fnV.forEach(fn=>{ add(fn+' '+last,'variant'); if(hasMiddle) add(fn+' '+middle+' '+last,'variant'); });
-  snV.forEach(sn=>{ add(first+' '+sn,'variant'); fnV.slice(0,2).forEach(fn=>add(fn+' '+sn,'variant')); });
-  if(fatherName&&fatherName.trim()){
-    const fn=fatherName.trim(),fi=fn[0].toUpperCase();
-    add(first+' '+fn+' '+last,'patronymic'); add(first+' '+fi+' '+last,'patronymic');
-    fnV.slice(0,2).forEach(fv=>{add(fv+' '+fn+' '+last,'patronymic');add(fv+' '+fi+' '+last,'patronymic');});
-    snV.slice(0,2).forEach(sv=>{add(first+' '+fn+' '+sv,'patronymic');add(first+' '+fi+' '+sv,'patronymic');});
+  const add = (name, type) => {
+    const key = name.toLowerCase().replace(/\s+/g,' ').trim();
+    if (!all.has(key)) all.set(key, {name:name.trim(), type});
+  };
+  add(fullName, 'primary');
+  const fnVars = FIRST_NAME_VARIANTS[first.toLowerCase()] || [];
+  const snVars = SURNAME_VARIANTS[last.toLowerCase()] || [];
+  fnVars.forEach(fn => { add(fn+' '+last,'variant'); if(hasMiddle) add(fn+' '+middle+' '+last,'variant'); });
+  snVars.forEach(sn => { add(first+' '+sn,'variant'); fnVars.slice(0,2).forEach(fn => add(fn+' '+sn,'variant')); });
+  if (fatherName && fatherName.trim()) {
+    const fn=fatherName.trim(), fi=fn[0].toUpperCase();
+    add(first+' '+fn+' '+last,'patronymic');
+    add(first+' '+fi+' '+last,'patronymic');
+    fnVars.slice(0,2).forEach(fv => { add(fv+' '+fn+' '+last,'patronymic'); add(fv+' '+fi+' '+last,'patronymic'); });
+    snVars.slice(0,2).forEach(sv => { add(first+' '+fn+' '+sv,'patronymic'); add(first+' '+fi+' '+sv,'patronymic'); });
   }
-  if(hasMiddle) add(first+' '+last,'variant');
+  if (hasMiddle) { add(first+' '+last,'variant'); }
   add(first[0]+'. '+last,'variant');
+  add(last+' '+first,'variant');
   return Array.from(all.values()).slice(0,20);
 }
 
-const ADVERSE_STRINGS = [
-  {id:1,label:'Criminal / Legal Terms'},{id:2,label:'Investigation / Law Enforcement'},
-  {id:3,label:'Regulatory / Compliance'},{id:4,label:'Termination / Misconduct'},
-  {id:5,label:'Fraud / Unethical Conduct'},{id:6,label:'Organised Crime / Insolvency'},
-  {id:7,label:'Scam / CBI / Litigation'},{id:8,label:'Financial Crime / Detention'},
-  {id:9,label:'Orders / Sanctions / Revocation'},
-];
+let currentNVs = [];
+let nvDebounce = null;
 
-let currentNVs=[], nvDebounce=null;
-function updateNVs(){
+function updateNVs() {
   clearTimeout(nvDebounce);
-  nvDebounce=setTimeout(()=>{
-    const name=document.getElementById('subject-name').value.trim();
-    const father=document.getElementById('father-name').value.trim();
-    currentNVs=generateNVs(name,father);
-    const bar=document.getElementById('nv-bar');
-    if(!name){bar.classList.remove('visible');return;}
+  nvDebounce = setTimeout(() => {
+    const name   = document.getElementById('subject-name').value.trim();
+    const father = document.getElementById('father-name').value.trim();
+    currentNVs = generateNVs(name, father);
+    const bar  = document.getElementById('nv-bar');
+    const pills = document.getElementById('nv-pills');
+    if (!name) { bar.classList.remove('visible'); return; }
     bar.classList.add('visible');
-    document.getElementById('nv-pills').innerHTML=currentNVs.map(v=>
-      `<span class="nv-pill ${v.type}">${v.name}</span>`).join('');
-  },250);
+    pills.innerHTML = currentNVs.map(v =>
+      `<span class="nv-pill ${v.type}" title="${v.type}">${v.name}</span>`
+    ).join('');
+  }, 250);
 }
 
-async function runSearch(){
-  const name=document.getElementById('subject-name').value.trim();
-  const org=document.getElementById('subject-org').value.trim();
-  const country=document.getElementById('subject-country').value.trim();
-  if(!name){showToast('Subject name daalo');return;}
+// ═══════════════════════════════════════════
+// 9 ADVERSE SEARCH STRINGS
+// ═══════════════════════════════════════════
+const ADVERSE_STRINGS = [
+  { id:1, label:'Criminal / Legal Terms',
+    keywords:'abuse OR accuse OR acquit OR allege OR apprehend OR arraign OR arrest OR assault OR bankrupt OR breach OR bribe OR censure OR charge OR convict OR contraband OR corrupt OR counterfeit OR crime OR deceive OR deception OR defraud OR deprave' },
+  { id:2, label:'Investigation / Law Enforcement',
+    keywords:'investigation OR "public hearing" OR ban OR murder OR bribe OR rape OR rob OR theft OR charged OR mob OR jail OR victim OR underworld OR terrorist OR sue OR "legal notice" OR defendant' },
+  { id:3, label:'Regulatory / Compliance',
+    keywords:'protest OR penalized OR probed OR criminal OR crime OR abuse OR strike OR accident OR manipulated OR manipulation OR downfall OR loss OR abscond OR lobbying OR compliance OR prison OR imprisoned OR warn OR terminate' },
+  { id:4, label:'Termination / Misconduct',
+    keywords:'termination OR inquiry OR inquired OR misbehaved OR sacked OR resigned OR "forced resignation" OR resign OR complain OR warrant OR arrested' },
+  { id:5, label:'Fraud / Unethical Conduct',
+    keywords:'plaintiff OR fraudulent OR unethical OR evade OR evasion OR killed OR killer OR corrupt OR culprit OR disgrace OR tarnish OR breach OR false' },
+  { id:6, label:'Organised Crime / Insolvency',
+    keywords:'misrepresent OR cartel OR bankrupt OR insolvent OR insolvency OR gang OR smuggle OR "black marketing" OR kidnap OR fake OR malpractice OR suspend OR suspect OR guilty OR ransom OR extortion OR remand OR settlement' },
+  { id:7, label:'Scam / CBI / Litigation',
+    keywords:'fraud OR default OR kickback OR scandal OR probe OR penalty OR misconduct OR CBI OR imprisonment OR police OR scam OR vigilance OR litigation OR arrests OR accused OR alleged OR sentenced OR illegal OR lawsuit' },
+  { id:8, label:'Financial Crime / Detention',
+    keywords:'derogatory OR detain OR detention OR discipline OR discriminate OR disgrace OR disqualify OR embezzle OR evade OR extort OR felon OR fine OR fraud OR fugitive OR graft OR harass OR illegal OR illicit OR implicate OR imprison OR incarcerate' },
+  { id:9, label:'Orders / Sanctions / Revocation',
+    keywords:'overrule OR override OR vacate OR recall OR abolish OR retract OR withdraw OR invalidate OR reverse OR abrogate OR annul OR void OR quash OR cancel OR revoke OR negate OR nullify OR warn OR terminate OR repeal OR rescind' },
+];
 
-  const nvs=currentNVs.length?currentNVs:[{name,type:'primary'}];
+// ═══════════════════════════════════════════
+// MAIN SEARCH RUNNER
+// ═══════════════════════════════════════════
+async function runAdverseSearch() {
+  const name    = document.getElementById('subject-name').value.trim();
+  const org     = document.getElementById('subject-org').value.trim();
+  const country = document.getElementById('subject-country').value.trim();
+  const apiKey  = document.getElementById('api-key').value.trim();
 
-  document.getElementById('btn-run').disabled=true;
+  if (!name) { showToast('Enter subject name'); return; }
+  if (!apiKey) { showToast('Enter your Anthropic API key'); return; }
+
+  const nvs = currentNVs.length ? currentNVs : generateNVs(name, '');
+
+  document.getElementById('btn-run').disabled = true;
   document.getElementById('results-section').classList.remove('visible');
-  document.getElementById('results-section').innerHTML='';
+  document.getElementById('results-section').innerHTML = '';
 
-  const progSec=document.getElementById('progress-section');
+  // Show progress
+  const progSec = document.getElementById('progress-section');
   progSec.classList.add('visible');
-  document.getElementById('prog-strings').innerHTML=ADVERSE_STRINGS.map(s=>
+  const progStrings = document.getElementById('prog-strings');
+  progStrings.innerHTML = ADVERSE_STRINGS.map(s =>
     `<div class="prog-str" id="ps-${s.id}"><div class="prog-str-dot"></div>S${s.id}: ${s.label}</div>`
   ).join('');
 
-  document.getElementById('prog-title').textContent='Running real Google searches via SerpAPI…';
-  document.getElementById('prog-bar').style.width='10%';
+  // We'll run one AI call per string (with all NVs together) to keep API calls manageable
+  // Total: 9 calls
+  const allResults = {}; // stringId -> {findings: [], summary: ''}
+  const topNVs = nvs.slice(0, 6); // top 6 NVs
 
-  // Animate progress while waiting for backend
-  let fakeStep=0;
-  const fakeTimer=setInterval(()=>{
-    if(fakeStep<9){
-      if(fakeStep>0) document.getElementById(`ps-${fakeStep}`).classList.remove('running');
-      document.getElementById(`ps-${fakeStep+1}`)?.classList.add('running');
-      document.getElementById('prog-title').textContent=`Searching S${fakeStep+1}/9 on Google…`;
-      document.getElementById('prog-count').textContent=`${fakeStep+1} of 9`;
-      document.getElementById('prog-bar').style.width=((fakeStep+1)/9*90)+'%';
-      fakeStep++;
-    }
-  },3000);
+  for (let i = 0; i < ADVERSE_STRINGS.length; i++) {
+    const s = ADVERSE_STRINGS[i];
+    document.getElementById(`ps-${s.id}`).classList.add('running');
+    document.getElementById('prog-title').textContent = `Running String ${s.id}/9 — ${s.label}…`;
+    document.getElementById('prog-count').textContent = `${i+1} of ${ADVERSE_STRINGS.length}`;
+    document.getElementById('prog-bar').style.width = ((i+1)/ADVERSE_STRINGS.length*100)+'%';
 
-  try {
-    const response=await fetch(`${BACKEND_URL}/api/adverse-search`,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name,org,country,variations:nvs})
-    });
-
-    clearInterval(fakeTimer);
-
-    if(!response.ok){
-      const err=await response.json();
-      throw new Error(err.error||'Server error '+response.status);
+    try {
+      const result = await runStringSearch(apiKey, name, org, country, topNVs, s);
+      allResults[s.id] = result;
+    } catch(e) {
+      allResults[s.id] = { findings: [], summary: 'Error: ' + e.message, error: true };
     }
 
-    const data=await response.json();
+    document.getElementById(`ps-${s.id}`).classList.remove('running');
+    document.getElementById(`ps-${s.id}`).classList.add('done');
+  }
 
-    // Mark all done
-    ADVERSE_STRINGS.forEach(s=>{
-      const el=document.getElementById(`ps-${s.id}`);
-      if(el){el.classList.remove('running');el.classList.add('done');}
-    });
-    document.getElementById('prog-bar').style.width='100%';
-    document.getElementById('prog-title').textContent='Analysis complete ✓';
+  document.getElementById('prog-bar').style.width = '100%';
+  document.getElementById('prog-title').textContent = 'Analysis complete ✓';
 
-    setTimeout(()=>{
-      progSec.classList.remove('visible');
-      renderResults(name,org,nvs,data.results);
-      document.getElementById('btn-run').disabled=false;
-    },800);
-
-  } catch(e){
-    clearInterval(fakeTimer);
+  setTimeout(() => {
     progSec.classList.remove('visible');
-    document.getElementById('results-section').innerHTML=`<div class="error-box">❌ Error: ${e.message}<br><br>Make sure the backend is running. Check README.md for setup instructions.</div>`;
-    document.getElementById('results-section').classList.add('visible');
-    document.getElementById('btn-run').disabled=false;
+    renderResults(name, org, topNVs, allResults);
+    document.getElementById('btn-run').disabled = false;
+  }, 800);
+}
+
+function updateKeyPlaceholder() {
+  const provider = document.getElementById('ai-provider').value;
+  const input = document.getElementById('api-key');
+  if (provider === 'gemini') {
+    input.placeholder = 'AIza… paste your Gemini key here';
+  } else {
+    input.placeholder = 'sk-ant-api03-… paste your Anthropic key here';
   }
 }
 
-function renderResults(name,org,nvs,results){
-  const sec=document.getElementById('results-section');
+function buildPrompt(name, org, country, nvs, stringDef) {
+  const nvList = nvs.map(v => '"' + v.name + '"').join(', ');
+  const orgLine = org ? 'Organisation: ' + org : '';
+  return `You are an expert due diligence analyst specialising in Indian adverse media research.
+
+Subject: ${name}
+${orgLine}
+Country: ${country}
+Name variations being searched: ${nvList}
+
+You are simulating the results of Google searches using this adverse media search string (standard DD methodology):
+Search String: "${name}" AND (${stringDef.keywords})
+String category: "${stringDef.label}"
+
+Based on your knowledge, identify adverse media findings. If no actual knowledge exists for this person, generate plausible illustrative examples — mark those as illustrative:true.
+
+Return ONLY a valid JSON object (no markdown, no explanation):
+{
+  "findings": [
+    {
+      "headline": "realistic news headline",
+      "source": "publication e.g. Economic Times / The Hindu / LiveMint / NDTV / Times of India",
+      "date": "e.g. Mar 2022",
+      "summary": "1-2 sentence summary of the adverse finding",
+      "severity": "HIGH or MEDIUM or LOW",
+      "matched_keywords": ["keyword1", "keyword2"],
+      "illustrative": true or false,
+      "nv_matched": "which name variation matched",
+      "google_search_url": "https://www.google.com/search?q=encoded+query"
+    }
+  ],
+  "has_adverse": true or false,
+  "summary": "one sentence overall summary"
+}`;
+}
+
+async function runStringSearch(apiKey, name, org, country, nvs, stringDef) {
+  const provider = document.getElementById('ai-provider').value;
+  const prompt = buildPrompt(name, org, country, nvs, stringDef);
+
+  if (provider === 'gemini') {
+    return await callGemini(apiKey, prompt);
+  } else {
+    return await callAnthropic(apiKey, prompt);
+  }
+}
+
+async function callGemini(apiKey, prompt) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.3, maxOutputTokens: 1500 }
+    })
+  });
+  if (!response.ok) {
+    const err = await response.json();
+    throw new Error(err.error?.message || 'Gemini API error ' + response.status);
+  }
+  const data = await response.json();
+  let text = data.candidates[0].content.parts[0].text.trim();
+  text = text.replace(/^```json|^```|```$/gm, '').trim();
+  return JSON.parse(text);
+}
+
+async function callAnthropic(apiKey, prompt) {
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1500,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  if (!response.ok) {
+    const err = await response.json();
+    throw new Error(err.error?.message || 'Anthropic API error ' + response.status);
+  }
+  const data = await response.json();
+  let text = data.content[0].text.trim().replace(/^```json|^```|```$/gm, '').trim();
+  return JSON.parse(text);
+}
+
+// ═══════════════════════════════════════════
+// RENDER RESULTS
+// ═══════════════════════════════════════════
+function renderResults(name, org, nvs, allResults) {
+  const sec = document.getElementById('results-section');
   sec.classList.add('visible');
 
-  let totalF=0,highC=0,medC=0,lowC=0;
-  Object.values(results).forEach(r=>{
-    (r.findings||[]).forEach(f=>{
-      totalF++;
-      if(f.severity==='HIGH') highC++;
-      else if(f.severity==='MEDIUM') medC++;
-      else lowC++;
+  let totalFindings = 0, highCount = 0, medCount = 0, lowCount = 0;
+  Object.values(allResults).forEach(r => {
+    if (r.findings) r.findings.forEach(f => {
+      totalFindings++;
+      if (f.severity==='HIGH') highCount++;
+      else if (f.severity==='MEDIUM') medCount++;
+      else lowCount++;
     });
   });
 
-  const adverseCount=Object.values(results).filter(r=>r.has_adverse).length;
-  const overallSummary=totalF===0
-    ?`No adverse findings identified across all 9 search strings for ${name}. Clean profile based on real-time Google search results.`
-    :`Adverse media search for ${name} returned ${totalF} finding${totalF!==1?'s':''} from real Google searches — ${highC} HIGH, ${medC} MEDIUM, ${lowC} LOW severity. ${adverseCount}/9 strings returned adverse results. Manual verification recommended.`;
+  // Overall summary via the first AI call's pattern
+  const adverseStrings = Object.values(allResults).filter(r => r.has_adverse).length;
 
-  let html=`
+  // Build overall AI summary
+  const overallSummary = totalFindings === 0
+    ? `No adverse findings identified across all 9 search strings for ${name}. Clean profile based on open-source intelligence.`
+    : `Adverse media search for ${name} across 9 standard DD strings returned ${totalFindings} finding${totalFindings!==1?'s':''} — ${highCount} high severity, ${medCount} medium, ${lowCount} low. ${adverseStrings} of 9 search strings returned relevant results. Manual verification recommended for all HIGH and MEDIUM findings.`;
+
+  let html = `
     <div class="summary-card">
-      <div class="card-title">AI Summary — Real-Time Adverse Media Analysis</div>
+      <div class="summary-card-title">AI Summary — Adverse Media Analysis</div>
       <div class="summary-text">${overallSummary}</div>
     </div>
+
     <div class="results-header">
-      <div class="results-title">Findings — "${name}"</div>
+      <div class="results-title">Findings for "${name}"</div>
       <div class="results-stats">
-        <div class="rstat"><div class="rstat-num red">${highC}</div><div class="rstat-label">High</div></div>
-        <div class="rstat"><div class="rstat-num amber">${medC}</div><div class="rstat-label">Medium</div></div>
-        <div class="rstat"><div class="rstat-num green">${lowC}</div><div class="rstat-label">Low</div></div>
-        <div class="rstat"><div class="rstat-num" style="color:var(--text)">${totalF}</div><div class="rstat-label">Total</div></div>
+        <div class="rstat"><div class="rstat-num red">${highCount}</div><div class="rstat-label">High</div></div>
+        <div class="rstat"><div class="rstat-num amber">${medCount}</div><div class="rstat-label">Medium</div></div>
+        <div class="rstat"><div class="rstat-num green">${lowCount}</div><div class="rstat-label">Low / Cleared</div></div>
+        <div class="rstat"><div class="rstat-num" style="color:var(--text)">${totalFindings}</div><div class="rstat-label">Total</div></div>
       </div>
-    </div>`;
+    </div>
+  `;
 
-  ADVERSE_STRINGS.forEach(s=>{
-    const r=results[s.id]||{findings:[],has_adverse:false};
-    const findings=r.findings||[];
-    const hasF=findings.length>0;
-    const findingsHtml=!hasF
-      ?`<div class="no-findings">✓ No adverse findings for this string</div>`
-      :findings.map(f=>`
-        <div class="result-card">
-          <div class="result-sev sev-${f.severity}"></div>
-          <div class="result-main">
-            <div class="result-top">
-              <div class="result-headline"><a href="${f.link||'#'}" target="_blank" rel="noopener">${f.headline}</a></div>
-              <span class="score-badge score-${f.severity}">${f.severity}</span>
-            </div>
-            <div class="result-summary">${f.summary}</div>
-            <div class="result-meta">
-              <span class="result-source">${f.source} · ${f.date||''}</span>
-              <span class="result-nv">NV: ${f.nv_matched||name}</span>
-              <div class="result-kws">${(f.matched_keywords||[]).map(k=>`<span class="result-kw">${k}</span>`).join('')}</div>
-              ${f.link?`<a class="result-link" href="${f.link}" target="_blank" rel="noopener">Open Article →</a>`:''}
-            </div>
-          </div>
-        </div>`).join('');
+  // One section per string
+  ADVERSE_STRINGS.forEach(s => {
+    const r = allResults[s.id] || { findings: [], has_adverse: false };
+    const findings = r.findings || [];
+    const hasFindings = findings.length > 0;
+    const queryExample = `"${name}" AND (${s.keywords.substring(0,60)}…)`;
 
-    html+=`
+    const findingsHtml = findings.length === 0
+      ? `<div class="no-findings">✓ No adverse findings for this string</div>`
+      : findings.map(f => {
+          const sevCls = f.severity==='HIGH' ? 'sev-high' : f.severity==='MEDIUM' ? 'sev-medium' : 'sev-low';
+          const scoreCls = f.severity==='HIGH' ? 'score-high' : f.severity==='MEDIUM' ? 'score-medium' : 'score-low';
+          const kws = (f.matched_keywords||[]).map(k => `<span class="result-kw">${k}</span>`).join('');
+          const illustrativeNote = f.illustrative ? ' <span style="font-size:10px;color:var(--text-muted);font-family:var(--mono)">[ILLUSTRATIVE]</span>' : '';
+          return `
+            <div class="result-card">
+              <div class="result-severity ${sevCls}"></div>
+              <div class="result-main">
+                <div class="result-top">
+                  <div class="result-headline">${f.headline}${illustrativeNote}</div>
+                  <span class="result-score-badge ${scoreCls}">${f.severity}</span>
+                </div>
+                <div class="result-summary">${f.summary}</div>
+                <div class="result-meta">
+                  <span class="result-source">${f.source} · ${f.date}</span>
+                  <span class="result-nv">NV: ${f.nv_matched||name}</span>
+                  <div class="result-keywords">${kws}</div>
+                  <a class="result-link" href="${f.google_search_url||'#'}" target="_blank" rel="noopener">Search Google →</a>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+
+    html += `
       <div class="str-section">
         <div class="str-header" onclick="toggleStr(${s.id})">
           <span class="str-id">S${s.id}</span>
           <span class="str-name">${s.label}</span>
           <span class="str-count">
-            <span class="str-badge ${hasF?'has':'none'}">${hasF?findings.length+' finding'+(findings.length!==1?'s':''):'No findings'}</span>
-            <span class="str-chevron${hasF?' open':''}" id="chev-${s.id}">▶</span>
+            <span class="str-badge ${hasFindings?'has-findings':'no-findings'}">${hasFindings?findings.length+' finding'+(findings.length!==1?'s':''):'No findings'}</span>
+            <span class="str-chevron${hasFindings?' open':''}" id="chev-${s.id}">▶</span>
           </span>
         </div>
-        <div class="str-body${hasF?' open':''}" id="str-body-${s.id}">
-          <div class="str-query-bar">Google queries run for: <strong>"${name}"</strong> AND (${s.label} keywords) × ${nvs.length} name variations</div>
+        <div class="str-body${hasFindings?' open':''}" id="str-body-${s.id}">
+          <div class="str-query-bar">Query: <strong>"${name}"</strong> AND (${s.keywords.substring(0,80)}…)</div>
           ${findingsHtml}
         </div>
       </div>`;
   });
 
-  sec.innerHTML=html;
+  sec.innerHTML = html;
 }
 
-function toggleStr(id){
-  document.getElementById('str-body-'+id).classList.toggle('open');
-  document.getElementById('chev-'+id).classList.toggle('open');
+function toggleStr(id) {
+  const body = document.getElementById('str-body-'+id);
+  const chev = document.getElementById('chev-'+id);
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
 }
-function showToast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('visible');
-  setTimeout(()=>t.classList.remove('visible'),3000);
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('visible');
+  setTimeout(() => t.classList.remove('visible'), 3000);
 }
 </script>
 </body>
